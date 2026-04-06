@@ -1,0 +1,925 @@
+
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Резюме — Руководитель финансового отдела</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --text: #e8eefc;
+      --muted: #b7c3e0;
+      --accent: #7c9cff;
+      --accent-2: #57e3c1;
+      --accent-3: #c18cff;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,156,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(87,227,193,0.16), transparent 28%),
+        radial-gradient(circle at bottom center, rgba(193,140,255,0.14), transparent 30%),
+        linear-gradient(160deg, #0b1020 0%, #111936 48%, #0c1226 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      padding: 72px 0 36px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(50px);
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(124,156,255,0.22);
+      top: -80px;
+      right: -60px;
+    }
+
+    .hero::after {
+      width: 240px;
+      height: 240px;
+      background: rgba(87,227,193,0.18);
+      bottom: 0;
+      left: -40px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #d9e2ff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px rgba(124,156,255,0.8);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 7vw, 72px);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, rgba(255,255,255,0.96), rgba(124,156,255,0.95), rgba(87,227,193,0.92));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(124,156,255,0.12);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.8vw, 28px);
+      font-weight: 600;
+      color: #d9e3fb;
+      margin: 0 0 18px;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .contact-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      height: 100%;
+    }
+
+    .contact-panel h3 {
+      margin: 0 0 16px;
+      font-size: 18px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #98a7cf;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f3f7ff;
+      word-break: break-word;
+    }
+
+    main {
+      padding: 20px 0 64px;
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 20px;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 44px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 24px rgba(87,227,193,0.3);
+      flex-shrink: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .info-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-key {
+      color: #9fb0d7;
+      font-weight: 600;
+    }
+
+    .info-value {
+      color: #edf2ff;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(124,156,255,0.65), rgba(87,227,193,0.35));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-left: 0;
+      padding: 18px 18px 18px 56px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 3px solid #111936;
+      box-shadow: 0 0 0 6px rgba(124,156,255,0.12);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #d7e1fb;
+      background: rgba(124,156,255,0.12);
+      border: 1px solid rgba(124,156,255,0.22);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-company {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .timeline-role {
+      margin: 6px 0 0;
+      color: #b9c7e8;
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 22px;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      min-height: 190px;
+    }
+
+    .skill-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -45% auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,156,255,0.22), transparent 65%);
+      transition: transform 0.35s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(124,156,255,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(124,156,255,0.15) inset;
+    }
+
+    .skill-card:hover::after {
+      transform: scale(1.15);
+    }
+
+    .skill-number {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9cb1de;
+      margin-bottom: 10px;
+    }
+
+    .skill-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .skill-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .case-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(124,156,255,0.16), rgba(255,255,255,0.04)),
+        rgba(255,255,255,0.04);
+      border: 1px solid rgba(124,156,255,0.22);
+      overflow: hidden;
+    }
+
+    .case-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+
+    .case-label {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.08);
+      color: #dce6ff;
+      margin-bottom: 12px;
+    }
+
+    .case-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .case-text {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #edf3ff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      border-color: rgba(87,227,193,0.35);
+      background: rgba(87,227,193,0.08);
+    }
+
+    .education-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .edu-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .edu-year {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(193,140,255,0.12);
+      border: 1px solid rgba(193,140,255,0.2);
+      color: #eddcff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .edu-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .edu-subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(255,255,255,0.16);
+      color: #cbd7f3;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .grid-2,
+      .skills-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-card,
+      .card {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .section-title::before {
+        width: 34px;
+      }
+
+      .timeline-item {
+        padding: 16px 16px 16px 50px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(calc(100% - 20px), var(--max));
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+      }
+
+      .tag {
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="eyebrow">Резюме • Финансы • Управление</div>
+
+        <div class="hero-grid">
+          <div>
+            <h1>Гарифуллина<br>Зульфия Равильевна</h1>
+            <p class="hero-subtitle">Кандидат на должность руководителя финансового отдела</p>
+            <p class="hero-text">
+              Профессионал с многолетним опытом в финансовом управлении, бухгалтерском и управленческом учете,
+              бюджетировании, аналитике и правовом сопровождении бизнеса. Сильная экспертиза в строительстве,
+              корпоративных финансах и контроле бюджетов предприятий.
+            </p>
+          </div>
+
+          <aside class="contact-panel">
+            <h3>Контактная информация</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span class="contact-label">Дата рождения</span>
+                <span class="contact-value">16 июня 1972, г. Челябинск</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Гражданство</span>
+                <span class="contact-value">Российская Федерация</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Проживание</span>
+                <span class="contact-value">г. Москва</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">График работы</span>
+                <span class="contact-value">Полный рабочий день / online, готовность к командировкам</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Телефон</span>
+                <span class="contact-value">8-995-777-43-54</span>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">zgz2011@yandex.ru</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="section">
+        <h2 class="section-title">Персональная информация</h2>
+        <div class="card">
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-key">ФИО</div>
+              <div class="info-value">Гарифуллина Зульфия Равильевна</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Дата и место рождения</div>
+              <div class="info-value">16 июня 1972, г. Челябинск</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Семейное положение</div>
+              <div class="info-value">Замужем, двое взрослых детей</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Место проживания</div>
+              <div class="info-value">г. Москва</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Формат работы</div>
+              <div class="info-value">Полный рабочий день / online, готовность к командировкам</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Образование</h2>
+        <div class="card">
+          <div class="education-list">
+            <div class="edu-item">
+              <span class="edu-year">1994</span>
+              <h3 class="edu-title">Челябинский государственный технический университет</h3>
+              <p class="edu-subtitle">Инженер-математик</p>
+            </div>
+
+            <div class="edu-item">
+              <span class="edu-year">1999</span>
+              <h3 class="edu-title">Челябинский государственный университет</h3>
+              <p class="edu-subtitle">Юрист</p>
+            </div>
+
+            <div class="edu-item">
+              <span class="edu-year">2023</span>
+              <h3 class="edu-title">ООО МУЦ ДПО «ЦПП»</h3>
+              <p class="edu-subtitle">Диплом о профессиональной переподготовке по программе «Экономика и управление на предприятии»</p>
+            </div>
+
+            <div class="edu-item">
+              <span class="edu-year">2023</span>
+              <h3 class="edu-title">МГТУ им. Н.Э. Баумана</h3>
+              <p class="edu-subtitle">Удостоверение о повышении квалификации по программе «Мастер Microsoft Exel»</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Ключевые компетенции</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-number">Навык 01</div>
+            <h3 class="skill-title">Финансовое управление</h3>
+            <p class="skill-text">
+              Контроль финансовых потоков, бюджетирование, оценка эффективности, финансовое планирование и управленческая аналитика.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">Навык 02</div>
+            <h3 class="skill-title">Бухгалтерский и налоговый учет</h3>
+            <p class="skill-text">
+              Практический опыт в бухгалтерском, налоговом и управленческом учете, знание налогового законодательства РФ.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">Навык 03</div>
+            <h3 class="skill-title">Аналитика и отчетность</h3>
+            <p class="skill-text">
+              Подготовка аналитических отчетов, проверка и расчет бюджетов предприятия, работа с большими массивами данных.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">Навык 04</div>
+            <h3 class="skill-title">Управление проектами</h3>
+            <p class="skill-text">
+              Опыт руководства проектами в дирекциях по экономике и финансам, взаимодействие с различными подразделениями.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">Навык 05</div>
+            <h3 class="skill-title">Юридическая экспертиза</h3>
+            <p class="skill-text">
+              Дополнительная сильная сторона — юридическое образование и опыт работы юристом и юрисконсультом.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-number">Навык 06</div>
+            <h3 class="skill-title">Цифровые инструменты</h3>
+            <p class="skill-text">
+              Уверенный пользователь ПК, офисных приложений, баз данных, интернет-банкинга и инструментов отчетности.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Примеры кейсов и сильных сторон</h2>
+        <div class="case-grid">
+          <article class="case-card">
+            <span class="case-label">Кейс 01</span>
+            <h3 class="case-title">Строительная отрасль</h3>
+            <p class="case-text">
+              Работа на позициях главного бухгалтера, заместителя генерального директора и финансового директора
+              в крупной строительной компании Московской области.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <span class="case-label">Кейс 02</span>
+            <h3 class="case-title">Финансовая функция в госсекторе</h3>
+            <p class="case-text">
+              Руководящие позиции в дирекции по экономике и финансам: финансовый отдел, бюджетирование,
+              сопровождение проектов и контроль исполнения бюджетов.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <span class="case-label">Кейс 03</span>
+            <h3 class="case-title">Сильная связка финансы + право</h3>
+            <p class="case-text">
+              Сочетание финансовой экспертизы и юридического образования усиливает качество управленческих решений
+              и контроль рисков в компании.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Опыт работы</h2>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-period">01.1994 – 07.1995</span>
+              <h3 class="timeline-company">Уральская инвестиционно-холдинговая компания «ВЫБОР»</h3>
+              <p class="timeline-role">Бухгалтер / Старший экономист</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">07.1995 – 05.1996</span>
+              <h3 class="timeline-company">Чековый инвестиционный фонд «УРАЛ»</h3>
+              <p class="timeline-role">Заместитель главного бухгалтера</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">06.1995 – 11.1996</span>
+              <h3 class="timeline-company">Уральская инвестиционно-холдинговая компания «ВЫБОР»</h3>
+              <p class="timeline-role">Заместитель главного бухгалтера</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">12.1996 – 11.1997</span>
+              <h3 class="timeline-company">МУП Челябинское предприятие социальных перевозок № 6</h3>
+              <p class="timeline-role">Заместитель главного бухгалтера</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">11.1997 – 01.1998</span>
+              <h3 class="timeline-company">Чековый инвестиционный фонд «УРАЛ»</h3>
+              <p class="timeline-role">Главный бухгалтер</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">02.1998 – 06.1999</span>
+              <h3 class="timeline-company">ООО «Фондовый брокерский центр «ФЕТМИ»</h3>
+              <p class="timeline-role">Заместитель главного бухгалтера</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">07.1999 – 02.2002</span>
+              <h3 class="timeline-company">КБ «Комунибанк»</h3>
+              <p class="timeline-role">Юрист</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">02.2002 – 07.2004</span>
+              <h3 class="timeline-company">ООО «ВИКОМО»</h3>
+              <p class="timeline-role">Главный бухгалтер</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">07.2004 – 07.2010</span>
+              <h3 class="timeline-company">ЗАО «ИНВЕСТ-СТРОЙ»</h3>
+              <p class="timeline-role">Главный бухгалтер / Заместитель генерального директора / Финансовый директор</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">07.2010 – 01.2012</span>
+              <h3 class="timeline-company">ЗАО Система «Зерностандарт»</h3>
+              <p class="timeline-role">Юрисконсульт</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">01.2012 – 01.2014</span>
+              <h3 class="timeline-company">ООО «Инвест-Строй-ИК»</h3>
+              <p class="timeline-role">Финансовый директор</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">01.2014 – 06.2014</span>
+              <h3 class="timeline-company">ЗАО «ИНВЕСТ-СТРОЙ»</h3>
+              <p class="timeline-role">Заместитель генерального директора</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">11.2014 – 08.2022</span>
+              <h3 class="timeline-company">Адвокатское бюро «Силаев, Кузин и партнеры»</h3>
+              <p class="timeline-role">Финансовый консультант</p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-period">08.2022 – 03.2025</span>
+              <h3 class="timeline-company">ФГУП «ГВСУ № 14»</h3>
+              <p class="timeline-role">
+                Руководитель проекта Дирекции по экономике и финансам<br>
+                Начальник финансового отдела Дирекции по экономике и финансам<br>
+                Заместитель начальника управления бюджетирования Дирекции по экономике и финансам
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid grid-2">
+          <div class="card">
+            <h2 class="section-title" style="margin-top:0;">Инструменты и технологии</h2>
+            <div class="tags">
+              <span class="tag">Microsoft Excel</span>
+              <span class="tag">Офисные приложения</span>
+              <span class="tag">Базы данных</span>
+              <span class="tag">Интернет-банкинг</span>
+              <span class="tag">Бюджетирование</span>
+              <span class="tag">Управленческий учет</span>
+              <span class="tag">Бухгалтерский учет</span>
+              <span class="tag">Налоговый учет</span>
+              <span class="tag">Аналитические отчеты</span>
+              <span class="tag">Финансовый контроль</span>
+              <span class="tag">План-факт анализ</span>
+              <span class="tag">Проверка бюджетов</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-title" style="margin-top:0;">Личные качества</h2>
+            <div class="tags">
+              <span class="tag">Аналитический склад ума</span>
+              <span class="tag">Работа с большими объемами</span>
+              <span class="tag">Многозадачность</span>
+              <span class="tag">Прогнозирование</span>
+              <span class="tag">Ориентация на результат</span>
+              <span class="tag">Самоорганизация</span>
+              <span class="tag">Командная работа</span>
+              <span class="tag">Ответственность</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Дополнительная информация</h2>
+        <div class="card">
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-key">Иностранные языки</div>
+              <div class="info-value">Английский — A2, немецкий — A2</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Водительские права</div>
+              <div class="info-value">Категория B</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Личный автомобиль</div>
+              <div class="info-value">Есть</div>
+            </div>
+          </div>
+
+          <div class="footer-note">
+            Дизайн выполнен в современном стиле: градиентный заголовок, стеклянные карточки, акцентная типографика,
+            анимированные блоки навыков, выделенные кейсы и адаптивная верстка для комфортного просмотра на телефоне,
+            планшете и десктопе.
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>
